@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Printer setup</title>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="app.js?v=44" defer></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Printer setup home">
+                <span class="brand-mark" aria-hidden="true">P</span>
+                <span>Printer setup</span>
+            </a>
+            <span class="local-badge"><span aria-hidden="true"></span> Files stay on this device</span>
+        </header>
+
+        <section class="intro">
+            <p class="eyebrow">BLUETOOTH LABEL PRINTING</p>
+            <h1>Set up your printer</h1>
+            <p class="intro-copy">Create a barcode or import an image for a 50×30 mm label preview.</p>
+        </section>
+
+        <div class="workspace">
+            <section class="panel file-panel" aria-labelledby="file-title">
+                <div class="panel-heading">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h2 id="file-title">Choose a label</h2>
+                        <p>Choose what you want to put on the 50×30 mm label.</p>
+                    </div>
+                </div>
+
+                <div class="label-mode" role="group" aria-label="Label content type">
+                    <button class="mode-button is-active" id="barcode-mode" type="button" aria-pressed="true">Create barcode</button>
+                    <button class="mode-button" id="image-mode" type="button" aria-pressed="false">Import image</button>
+                </div>
+
+                <div class="field-group barcode-input-group" id="barcode-controls">
+                    <label for="barcode-value">Barcode value</label>
+                    <input id="barcode-value" name="barcodeValue" type="text" maxlength="32" value="" autocomplete="off" spellcheck="false" aria-describedby="barcode-hint" placeholder="Enter a barcode value">
+                    <span class="field-hint" id="barcode-hint">Code 128 · 1–32 printable English characters (ASCII).</span>
+                </div>
+
+                <section class="label-editor barcode-editor" id="label-editor" aria-label="50 by 30 millimeter label preview">
+                    <div class="editor-toolbar">
+                        <span class="editor-size">50 × 30 mm <span>·</span> Landscape</span>
+                        <span class="barcode-type" id="content-type-badge">CODE 128</span>
+                    </div>
+                    <div class="label-stage">
+                        <canvas id="label-canvas" width="400" height="240" role="img" aria-label="50 by 30 millimeter label preview"></canvas>
+                        <button class="image-upload-prompt" id="image-upload-prompt" type="button" hidden>
+                            <span class="upload-prompt-icon" aria-hidden="true">↑</span>
+                            <strong>Upload an image</strong>
+                            <span>PNG, JPG, WebP, or SVG</span>
+                        </button>
+                        <span class="drag-hint" id="drag-hint" hidden>Drag to position</span>
+                    </div>
+                    <div class="image-controls" id="image-controls" hidden>
+                        <input id="label-image" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+                        <button class="text-button sample-image-button" id="sample-image" type="button">Import test barcode image</button>
+                        <div class="selected-file" id="selected-image" hidden>
+                            <span class="file-icon" aria-hidden="true">IMG</span>
+                            <span class="file-details">
+                                <strong id="image-name"></strong>
+                                <span id="image-size"></span>
+                            </span>
+                            <button class="replace-file" id="replace-image" type="button">Replace</button>
+                            <button class="remove-file" id="remove-image" type="button" aria-label="Remove imported image">×</button>
+                        </div>
+                        <div class="zoom-control">
+                            <label for="image-zoom">Zoom</label>
+                            <input id="image-zoom" type="range" min="100" max="300" step="1" value="100" disabled>
+                            <output id="zoom-value" for="image-zoom">100%</output>
+                        </div>
+                        <span class="field-hint">Drag the image inside the label to position it.</span>
+                    </div>
+                    <div class="editor-actions">
+                        <button class="button button-secondary" id="download-label" type="button">Download 50×30 mm preview</button>
+                    </div>
+                    <div class="print-actions">
+                        <span class="print-button-tooltip" id="print-button-tooltip" tabindex="0" data-tooltip="Connect the printer first before printing." aria-label="Connect the printer first before printing.">
+                            <button class="button button-primary print-button" id="print-label" type="button" disabled aria-describedby="print-hint">
+                                <span aria-hidden="true">⎙</span>
+                                <span>Print</span>
+                            </button>
+                        </span>
+                        <span class="print-hint" id="print-hint">Desktop BLE printing is experimental and may produce incomplete output. Test one copy first.</span>
+                        <button class="button button-secondary" id="print-text-test" type="button" disabled hidden>Print one text test label</button>
+                        <span class="print-hint" id="print-text-test-hint" hidden>Printing is paused to prevent more fragmented or blank labels.</span>
+                    </div>
+                </section>
+
+                <div class="field-group">
+                    <label for="copies">Number of copies</label>
+                    <input id="copies" name="copies" type="number" min="1" max="100" step="1" value="1" inputmode="numeric">
+                    <span class="field-hint">Choose from 1 to 100 copies. The default is 1. For desktop BLE printing, test one copy before printing more.</span>
+                </div>
+            </section>
+
+            <section class="panel connection-panel" aria-labelledby="connection-title">
+                <div class="panel-heading">
+                    <span class="step-number">02</span>
+                    <div>
+                        <h2 id="connection-title">Connect your printer</h2>
+                        <p>Turn on Bluetooth and keep the printer nearby.</p>
+                    </div>
+                </div>
+
+                <div class="connection-card">
+                    <div class="printer-art" aria-hidden="true">
+                        <svg viewBox="0 0 80 80" fill="none">
+                            <rect x="17" y="12" width="46" height="22" rx="4" fill="currentColor" opacity=".12"/>
+                            <path d="M24 13h32v20H24z" stroke="currentColor" stroke-width="2"/>
+                            <rect x="12" y="30" width="56" height="31" rx="7" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 49h32v19H24zM21 39h4m30 0h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M30 55h20m-20 6h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="connection-copy">
+                        <span class="status-pill" id="connection-status" data-state="idle">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span id="connection-status-text">Not connected</span>
+                        </span>
+                        <h3 id="printer-name">No printer selected</h3>
+                        <p id="connection-message">Use the button below to open the browser's Bluetooth device picker.</p>
+                    </div>
+                </div>
+
+                <div class="service-results" id="service-results" hidden>
+                    <h3>Bluetooth services found</h3>
+                    <ul id="service-list"></ul>
+                </div>
+
+                <div class="button-row">
+                    <button class="button button-primary" id="connect-button" type="button">
+                        <svg class="bluetooth-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 2v20l7-6-7-4 7-4-7-6ZM5 7l14 10M5 17 19 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="connect-button-text">Find Bluetooth printer</span>
+                    </button>
+                    <button class="button button-secondary" id="disconnect-button" type="button" hidden>Disconnect</button>
+                </div>
+
+                <div class="notice notice-info" id="browser-notice" role="status">
+                    Desktop printing is enabled for generated barcodes over BLE. Image printing remains available in the Android app over Bluetooth Classic.
+                </div>
+            </section>
+        </div>
+
+        <section class="next-step" aria-live="polite">
+            <span class="next-icon" aria-hidden="true">i</span>
+            <div>
+                <strong>Barcode preview</strong>
+                <p id="next-step-message">Connect your printer to send an experimental one-label test.</p>
+            </div>
+        </section>
+
+        <footer>Printer setup <span aria-hidden="true">·</span> Bluetooth connection check</footer>
+    </main>
+</body>
+</html>

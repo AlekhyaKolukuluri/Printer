@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+  <rect width="400" height="240" fill="#fff"/>
+  <text x="200" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#000">SAMPLE BARCODE</text>
+  <g fill="#000">
+    <path d="M56 62h4v108h-4zM64 62h8v108h-8zM76 62h4v108h-4zM88 62h4v108h-4zM96 62h8v108h-8zM108 62h4v108h-4zM120 62h4v108h-4zM128 62h8v108h-8zM140 62h4v108h-4zM152 62h8v108h-8zM164 62h4v108h-4zM172 62h4v108h-4zM180 62h8v108h-8zM192 62h4v108h-4zM200 62h8v108h-8zM212 62h4v108h-4zM224 62h4v108h-4zM232 62h8v108h-8zM244 62h4v108h-4zM252 62h8v108h-8zM264 62h4v108h-4zM272 62h4v108h-4zM280 62h8v108h-8zM292 62h4v108h-4zM300 62h8v108h-8zM312 62h4v108h-4zM324 62h4v108h-4zM332 62h8v108h-8z"/>
+  </g>
+  <text x="200" y="202" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#000">SAMPLE-12345</text>
+</svg>
